@@ -1,0 +1,98 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: 'Orbitron', sans-serif;
+    background: #0a0a0a;
+    overflow-x: hidden;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl;
+    background: rgba(17, 17, 17, 0.8);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  
+  .neon-border {
+    @apply border border-neon-green/30;
+    box-shadow: 0 0 10px rgba(0, 255, 136, 0.2);
+  }
+  
+  .neon-text {
+    color: #00ff88;
+    text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+  }
+  
+  .btn-primary {
+    @apply bg-neon-green text-black font-mono font-medium py-3 px-6 rounded-xl;
+    @apply hover:bg-neon-green/90 transition-all duration-300;
+    @apply hover:shadow-lg hover:shadow-neon-green/25;
+  }
+  
+  .input-field {
+    @apply bg-white/5 border border-white/20 rounded-xl px-4 py-3;
+    @apply focus:border-neon-green/50 focus:outline-none focus:ring-2 focus:ring-neon-green/20;
+    @apply text-white placeholder-gray-400 transition-all duration-300;
+    @apply font-mono text-sm;
+  }
+}
+
+/* Geometric Background */
+.geometric-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  opacity: 0.1;
+}
+
+.hexagon-grid {
+  background-image: 
+    linear-gradient(30deg, transparent 24%, rgba(0, 255, 136, 0.1) 25%, rgba(0, 255, 136, 0.1) 26%, transparent 27%, transparent 74%, rgba(0, 255, 136, 0.1) 75%, rgba(0, 255, 136, 0.1) 76%, transparent 77%, transparent),
+    linear-gradient(-30deg, transparent 24%, rgba(0, 255, 136, 0.1) 25%, rgba(0, 255, 136, 0.1) 26%, transparent 27%, transparent 74%, rgba(0, 255, 136, 0.1) 75%, rgba(0, 255, 136, 0.1) 76%, transparent 77%, transparent);
+  background-size: 60px 34.6px;
+  background-position: 0 0, 30px 17.3px;
+  animation: float 8s ease-in-out infinite;
+}
+
+.node-pattern {
+  background-image: radial-gradient(circle at 25px 25px, rgba(0, 255, 136, 0.2) 2px, transparent 2px),
+                    radial-gradient(circle at 75px 75px, rgba(0, 255, 136, 0.1) 1px, transparent 1px);
+  background-size: 100px 100px;
+  animation: pulse-slow 4s infinite;
+}
+
+/* Code block styling */
+.code-block {
+  @apply bg-gray-900 rounded-lg p-4 font-mono text-sm;
+  @apply border border-gray-700;
+}
+
+.code-block pre {
+  @apply overflow-x-auto;
+}
+
+.code-block code {
+  @apply text-neon-green;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1a1a1a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #00ff88;
+  border-radius: 3px;
+}
